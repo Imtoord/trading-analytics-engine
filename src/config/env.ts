@@ -15,4 +15,3 @@ export const ENV = {
   FMP_V3_URL:   process.env.FMP_V3_URL   || '',
 };
 
-console.log(`[ENV] PORT=${ENV.PORT}  FMP_KEY=${ENV.FMP_API_KEY.slice(0, 8)}...  FMP_URL=${ENV.FMP_BASE_URL}`);
