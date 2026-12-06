@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Router, Request, Response } from 'express';
 import { fmpProvider } from '../providers/fmp.provider';
+import { ENV } from '../config/env';
 import { buildDateRange } from '../services/dateRange';
 import { calculateAll } from '../indicators';
 import { RSIStrategy } from '../strategies/rsiStrategy';
@@ -79,7 +80,7 @@ router.get('/search', async (req: Request, res: Response) => {
 
     // Try v3 search (free plan compatible)
     const result = await axios.get('https://financialmodelingprep.com/api/v3/search', {
-      params: { query, apikey: 'zTIuEPRlxpxOT3Mi6BnHU4olSaItcaCD', limit: 10, exchange: '' },
+      params: { query, apikey: ENV.FMP_API_KEY, limit: 10, exchange: '' },
       timeout: 5000,
     });
 
