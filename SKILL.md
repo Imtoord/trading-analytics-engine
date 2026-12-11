@@ -56,7 +56,7 @@ console.log(result.metrics.totalReturn, result.trades);
 ## Verify it
 
 ```bash
-npm test                    # 22 tests: indicators vs TA-Lib reference values
+npm test                    # 21 tests: indicators vs TA-Lib reference values
 npm run example:backtest    # one documented run, no API key needed
 ```
 

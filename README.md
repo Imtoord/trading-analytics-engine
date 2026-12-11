@@ -62,11 +62,10 @@ npm test                    # indicators vs TA-Lib reference values
 npm run example:backtest    # one documented backtest run, no API key needed
 ```
 
-`npm test` runs 22 tests on Node's built-in test runner. All nine indicators are
+`npm test` runs 21 tests on Node's built-in test runner. All nine indicators are
 compared bar by bar against TA-Lib 0.8.4 over 753 real SPY daily bars, and the
 SMA 20/50 crossings are checked against TA-Lib's crossings. How the reference
-values were produced, and where TA-Lib itself is not usable as a reference:
-[docs/indicator-tests.md](docs/indicator-tests.md).
+values are produced: [docs/indicator-tests.md](docs/indicator-tests.md).
 
 `npm run example:backtest` runs the SMA 20/50 strategy over SPY daily bars from
 2022-01-03 to 2024-12-31, with 0.1% commission per side, no slippage and
@@ -140,8 +139,7 @@ src
   websocket/         live price broadcasting and history cache
   services/          candle aggregation, date ranges
   database/          mongoose models and connection
-test/                indicator tests and reference fixtures
+test/                indicator tests
 examples/            reproducible backtest script, data and results
 docs/                how the tests and the example work
-scripts/             reference value generator (TA-Lib)
 ```
