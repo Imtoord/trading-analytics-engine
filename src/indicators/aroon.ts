@@ -28,11 +28,12 @@ export function aroon(candles: Candle[], period = 25): AroonResult {
     const time  = candles[i].time;
 
     // Find index of highest high and lowest low in slice
+    // (on a tie, the most recent bar, as TA-Lib does)
     let highIdx = 0;
     let lowIdx  = 0;
     for (let j = 1; j < slice.length; j++) {
-      if (slice[j].high > slice[highIdx].high) highIdx = j;
-      if (slice[j].low  < slice[lowIdx].low)   lowIdx  = j;
+      if (slice[j].high >= slice[highIdx].high) highIdx = j;
+      if (slice[j].low  <= slice[lowIdx].low)   lowIdx  = j;
     }
 
     // Periods since highest/lowest (from END of slice)
